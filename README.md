@@ -70,12 +70,9 @@ Get the Windows installer or Mac app from [GitHub Releases](https://github.com/R
 
 Panedrift doesn’t check for updates. Quit it before installing a newer version. Your layouts carry over.
 
-### Security warnings
+### Windows security warning
 
-The apps aren’t signed with a paid developer certificate, so your computer will warn you the first time. Only continue if you downloaded Panedrift from this repository.
-
-- **Windows:** choose **More info**, then **Run anyway**. If Smart App Control blocks it, there’s no option to continue for a single app.
-- **macOS:** try to open Panedrift once, then go to **System Settings → Privacy & Security** and choose **Open Anyway**. After an update, you may need to remove Panedrift from the Accessibility list and allow it again.
+The Mac app is signed and notarised by Apple. The Windows installer isn’t signed, so Windows may warn you when you run it. Only continue if you downloaded it from this repository. Choose **More info**, then **Run anyway**. If Smart App Control blocks it, there’s no option to continue for a single app.
 
 ## Build and test
 
