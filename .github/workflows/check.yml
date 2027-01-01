@@ -1,0 +1,51 @@
+name: Check Panedrift
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: ubuntu-latest
+    container: debian:trixie-slim
+    steps:
+      - run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git g++ g++-mingw-w64-x86-64-posix nsis
+      - uses: actions/checkout@v6
+      - name: Exercise the shared engine with sanitizers
+        run: |
+          mkdir -p build/tests
+          g++ -std=c++17 -Wall -Wextra -Werror -fsanitize=undefined,address -O1 desktop/tests/core.cpp -o build/tests/core
+          build/tests/core
+      - name: Cross-compile the Windows executable and installer
+        run: ./desktop/windows/build.sh
+  mac:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build and verify the universal app
+        run: |
+          ./desktop/mac/build.sh
+          lipo build/mac/Panedrift.app/Contents/MacOS/Panedrift -verify_arch arm64 x86_64
+          codesign --verify --strict build/mac/Panedrift.app
+  site:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    env:
+      DO_NOT_TRACK: '1'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run dry-run

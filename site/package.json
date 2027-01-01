@@ -1,0 +1,23 @@
+{
+  "name": "panedrift-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "cf dev",
+    "check": "cf workers types && tsc --noEmit",
+    "test": "cf build --mode test && node --test test/*.test.ts",
+    "build": "cf build",
+    "dry-run": "cf deploy --dry-run --no-provision"
+  },
+  "devDependencies": {
+    "@cloudflare/test-server": "0.3.2",
+    "@cloudflare/vite-plugin": "2.2.3",
+    "@types/node": "26.6.12",
+    "cf": "1.4.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

@@ -1,0 +1,15 @@
+.DS_Store
+.amp/in/
+.amp/portals/
+build/
+node_modules/
+dist/
+.cloudflare/
+.wrangler/
+.env
+.env.*
+!.env.example
+.dev.vars*
+*.p12
+*.pfx
+*.key

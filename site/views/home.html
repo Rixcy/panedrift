@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panedrift · Window snapping for Windows and macOS</title>
+  <meta name="description" content="Draw custom snap zones, save a layout for each monitor and arrange windows with a drag or keyboard shortcut. Try Panedrift’s interactive demo and download it free.">
+  <link rel="canonical" href="{{origin}}/">
+  <meta name="theme-color" content="#fcf9f3">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{origin}}/">
+  <meta property="og:title" content="Panedrift · Snap windows anywhere.">
+  <meta property="og:description" content="A native window manager for Windows and macOS. Draw custom zones and snap apps into place across your displays.">
+  <meta property="og:image" content="{{origin}}/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Panedrift window snapping playground over an illustrated mountain sunset.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/valley.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/home.css">
+  <script type="application/ld+json">
+    {
+      "@context":"https://schema.org", "@type":"SoftwareApplication", "name":"Panedrift",
+      "url":"{{origin}}/", "image":"{{origin}}/share.jpg", "applicationCategory":"UtilitiesApplication",
+      "operatingSystem":["Windows 10 or later (x64)","macOS 13 or later"],
+      "description":"A native window manager with custom snap zones, per-display layouts, zone spanning and keyboard shortcuts for Windows and Mac. Free and open source.",
+      "license":"https://opensource.org/license/mit", "offers":{"@type":"Offer", "price":"0", "priceCurrency":"USD"}
+    }
+  </script>
+  <script type="module" src="/home.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="cursor" viewBox="0 0 32 36"><path d="M2 3q-.5-2 1.7-1L28 18q2.4 1.6-.8 2.1l-10 1.1-5.9 10.5q-1.3 2.1-2.1-.3L2 3Z"/></symbol>
+  </svg>
+  <main>
+    <div class="hero" id="top">
+      <header class="topbar wrap">
+        <a href="#top" class="wordmark"><img src="/mark.svg" alt="" width="36" height="31">Panedrift</a>
+        <nav aria-label="Main navigation">
+          <a href="#playground">Playground</a>
+          <a href="#features">Features</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a href="https://github.com/Rixcy/panedrift/releases/latest" class="pill dark">Download</a>
+      </header>
+      <div class="intro">
+        <span class="badge"><span></span>Free and open source</span>
+        <h1>Snap windows <em>anywhere.</em></h1>
+        <p>Create custom layouts and snap apps into place with a drag or a shortcut. Built for
+          <strong><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h8.3v8.3H1zM10.7 1H19v8.3h-8.3zM1 10.7h8.3V19H1zm9.7 0H19V19h-8.3z"/></svg>Windows</strong> and
+          <strong><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M14.1 1a4.6 4.6 0 0 1-4.2 5A4.9 4.9 0 0 1 14.1 1Zm3.7 7c-3.5 2.4-2.8 6.3.6 7.9-.8 2.2-2.7 5.1-4.4 5.1-1.3 0-2.1-.8-3.6-.8s-2.5.8-3.7.8C4.3 21 1.2 15.5 1.2 12a5.6 5.6 0 0 1 5.4-6c1.4 0 2.6.9 3.6.9 1.2 0 2.5-.9 4-.9 1.2 0 2.7.6 3.6 2Z"/></svg>macOS.</strong>
+        </p>
+        <div class="actions">
+          <a href="https://github.com/Rixcy/panedrift/releases/latest" class="pill primary"><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>Download</a>
+          <a href="https://github.com/Rixcy/panedrift" class="pill light">View source</a>
+        </div>
+        <noscript><p>Turn on JavaScript to try the playground.</p></noscript>
+      </div>
+
+      <section id="playground" aria-label="Interactive window snapping demo" class="playground">
+        <div class="stage">
+          <div class="zones"></div>
+          <button class="picture-window" aria-label="Pictures window. Drag or use the number keys to snap. Press 0 to reset.">
+            <span class="finder" aria-hidden="true">
+              <span class="sidebar">
+                <span class="lights"><i></i><i></i><i></i></span>
+                <small>Favourites</small>
+                <span><svg class="line" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Recents</span>
+                <span><svg class="line" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="15" rx="2"/><path d="M3 8h18"/></svg>Desktop</span>
+                <span><svg class="line" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm8 0v6h5M8 12h8m-8 4h8"/></svg>Documents</span>
+                <span><svg class="line" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10m-4-4 4 4 4-4"/></svg>Downloads</span>
+                <span class="current"><svg class="line" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="9.5" r="1.7"/><path d="m3 18 5-5 4 4 5-7 5 6"/></svg>Pictures</span>
+              </span>
+              <span class="folder">
+                <span class="titlebar">
+                  <svg class="line chevrons" viewBox="0 0 40 20"><path d="m9 4-6 6 6 6m22-12 6 6-6 6"/></svg>
+                  <b>Pictures</b>
+                  <svg class="line grid" viewBox="0 0 20 20"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>
+                  <svg class="line" viewBox="0 0 20 20"><path d="M10 12V1m-4 4 4-4 4 4m0 3h3v10H3V8h3"/></svg>
+                  <svg class="line" viewBox="0 0 20 20"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>
+                </span>
+                <span class="pictures">
+                  <span><i></i>Summit.jpg</span><span><i></i>Dunes.jpg</span><span><i></i>Coast.jpg</span>
+                  <span><i></i>Meadow.jpg</span><span><i></i>Dusk.jpg</span><span><i></i>Forest.jpg</span>
+                </span>
+              </span>
+            </span>
+            <span class="hint" aria-hidden="true"><svg><use href="#cursor"/></svg><span>Drag me</span></span>
+          </button>
+        </div>
+        <div class="layout-switcher" role="group" aria-label="Try a different layout"></div>
+        <div role="status" class="sr-only" id="demo-status"></div>
+      </section>
+    </div>
+
+    <section class="wrap features section" id="features">
+      <h2>Beyond split <em>screen.</em></h2>
+      <div class="steps">
+        <article>
+          <div class="diagram grid-demo" aria-hidden="true">
+            <div><i></i><i></i><i></i><svg><use href="#cursor"/></svg></div>
+          </div>
+          <h3>Draw your own zones</h3>
+          <p>Start with a preset or draw up to nine zones on a blank grid. Drag the edges to resize them and adjust the gap between windows.</p>
+        </article>
+        <article>
+          <div class="diagram keys" aria-hidden="true"><kbd>⇧ <span>Shift</span></kbd><span>+</span><svg><use href="#cursor"/></svg></div>
+          <h3>Drag, snap or span</h3>
+          <p>Hold Shift as you drag a window to see your zones. Release to snap, or hold Control as well to stretch across several zones.</p>
+        </article>
+        <article>
+          <div class="diagram displays" aria-hidden="true">
+            <div><i></i><i></i><i></i></div><div><i></i><i></i></div>
+          </div>
+          <h3>Remember each display</h3>
+          <p>Use a simple split on your laptop and a wide centre column on your monitor. Panedrift remembers the layout you set for each screen.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap section faq">
+      <div>
+        <h2>Questions<em>?</em></h2>
+        <a href="https://github.com/Rixcy/panedrift" class="pill dark">View source</a>
+      </div>
+      <div class="answers">
+        <details>
+          <summary>Is it free?</summary>
+          <p>Yes. Panedrift is open source under the MIT licence, with no account or key. <a href="https://github.com/Rixcy/panedrift/releases/latest">Download the latest release</a> or <a href="https://github.com/Rixcy/panedrift">build it from source.</a></p>
+        </details>
+        <details>
+          <summary>Which computers does Panedrift support?</summary>
+          <p>Panedrift runs on 64-bit Windows 10 and 11 (x64), and on Macs running macOS 13 Ventura or later, including Intel and Apple silicon. The app lives in the Windows system tray or Mac menu bar.</p>
+        </details>
+        <details>
+          <summary>Can I snap windows with the keyboard?</summary>
+          <p>Yes. Press Ctrl + Alt on Windows or Control + Option on Mac, then the zone number, from 1 to 9. Use the same combination with 0 to restore the window to its original position.</p>
+        </details>
+        <details>
+          <summary>Does it work with every app?</summary>
+          <p>Panedrift moves standard, resizable windows. Apps can set minimum sizes. Some full-screen apps, fixed-size panels and administrator windows won’t move or resize. On Mac, allow Accessibility access so Panedrift can position windows for you.</p>
+        </details>
+        <details>
+          <summary>Does it work offline?</summary>
+          <p>Yes. The app never connects to the internet, and your layouts stay on your computer. It doesn’t check for updates, so look for new releases on GitHub. <a href="/privacy">Read about privacy.</a></p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="wordmark" href="#top"><img src="/mark.svg" alt="" width="28" height="24">Panedrift</a>
+    <span>© 2026 Panedrift</span>
+    <a href="https://github.com/Rixcy/panedrift/releases/latest">Download</a>
+    <a href="https://github.com/Rixcy/panedrift">GitHub</a>
+    <a href="/privacy">Privacy</a>
+  </footer>
+</body>
+</html>
