@@ -70,6 +70,13 @@ Get the Windows installer or Mac app from [GitHub Releases](https://github.com/R
 
 Panedrift doesn’t check for updates. Quit it before installing a newer version. Your layouts carry over.
 
+### Security warnings
+
+The apps aren’t signed with a paid developer certificate, so your computer will warn you the first time. Only continue if you downloaded Panedrift from this repository.
+
+- **Windows:** choose **More info**, then **Run anyway**. If Smart App Control blocks it, there’s no option to continue for a single app.
+- **macOS:** try to open Panedrift once, then go to **System Settings → Privacy & Security** and choose **Open Anyway**. After an update, you may need to remove Panedrift from the Accessibility list and allow it again.
+
 ## Build and test
 
 Both desktop apps share a [C++17 layout engine](desktop/core/layout.hpp). Run its tests from the project root:
@@ -86,9 +93,9 @@ build/tests/core
 
 ## Release
 
-Build on each platform, sign the results and attach `Panedrift-Setup.exe` and `Panedrift-mac.zip` to a GitHub release. Never put signing keys in this repository. Before publishing, check a fresh installation, an upgrade and an uninstall on real hardware. Try two monitors with different scaling, docking, wake and shortcut conflicts.
+Build on each platform and attach `Panedrift-Setup.exe` and `Panedrift-mac.zip` to a GitHub release. Before publishing, check a fresh installation, an upgrade and an uninstall on real hardware. Try two monitors with different scaling, docking, wake and shortcut conflicts.
 
-For Windows, follow [Windows release signing](desktop/windows/README.md#release-signing).
+Signing is optional. If you have certificates, sign before you upload, and never put signing keys in this repository. For Windows, follow [Windows release signing](desktop/windows/README.md#release-signing).
 
 For macOS, install a **Developer ID Application** certificate and [set up a notarisation profile](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution). Set `SIGN_IDENTITY` to the certificate’s identity and `NOTARY_PROFILE` to the Keychain profile name, then run:
 
